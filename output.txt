@@ -1,0 +1,58 @@
+// LOGIN REQUEST
+
+Command:
+curl -X POST http://localhost:3000/auth/login \
+-H "Content-Type: application/json" \
+-d '{"email":"ay1878760@gmail.com","password":"Abhishek@1234"}'
+
+Response:
+{
+  "message": "OTP sent",
+  "otp": 159711,
+  "loginSessionId": "pkdmvq"
+}
+
+
+// VERIFY OTP REQUEST
+
+Command:
+curl -c cookies.txt -X POST http://localhost:3000/auth/verify-otp \
+-H "Content-Type: application/json" \
+-d '{"loginSessionId":"pkdmvq","otp":"159711"}'
+
+Response:
+{
+  "message": "OTP verified",
+  "sessionId": "pkdmvq"
+}
+
+
+// GENERATE ACCESS TOKEN
+
+Command:
+curl -b cookies.txt -X POST http://localhost:3000/auth/token
+
+Response:
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImF5MTg3ODc2MEBnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJwa2RtdnEiLCJpYXQiOjE3NzA4OTIzNTAsImV4cCI6MTc3MDg5MzI1MH0.qwWa2RtdnEiLCJpYXQiOjE3NzA4OTIzNTAsImV4cCI6MTc3MDg5MzI1MH0",
+  "expires_in": 900
+}
+
+
+// ACCESS PROTECTED ROUTE
+
+Command:
+curl -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImF5MTg3ODc2MEBnbWFpbC5jb20iLCJzZXNzaW9uSWQiOiJwa2RtdnEiLCJpYXQiOjE3NzA4OTIzNTAsImV4cCI6MTc3MDg5MzI1MH0.qwWa2RtdnEiLCJpYXQiOjE3NzA4OTIzNTAsImV4cCI6MTc3MDg5MzI1MH0" \
+http://localhost:3000/protected
+
+Response:
+{
+  "message": "Access granted",
+  "user": {
+    "email": "ay1878760@gmail.com",
+    "sessionId": "pkdmvq",
+    "iat": 1770892350,
+    "exp": 1770893250
+  },
+  "success_flag": "FLAG-YXkxODc2MEBnbWFpbC5jb21fQ09NUExFVEVEX0FTU0lHTk1FTlQ="
+}
